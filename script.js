@@ -43,3 +43,74 @@ function toggleStyle(id) {
   
 }
 
+mainSection.addEventListener("click", function (e) {
+  if (e.target.classList.contains("interview-btn")) {
+    const parantNode = e.target.parentNode.parentNode;
+
+    const heading = parantNode.querySelector(".heading").innerText;
+    const title = parantNode.querySelector(".title").innerText;
+    const time = parantNode.querySelector(".time").innerText;
+    const status = parantNode.querySelector(".status").innerText;
+    const des = parantNode.querySelector(".des").innerText;
+
+    parantNode.querySelector(".status").innerText = "Interview";
+
+    const cardInfo = {
+      heading,
+      title,
+      time,
+      status: "Interview",
+      des,
+    }
+    const cardExist = interviewList.find(
+      (item) => item.heading == cardInfo.heading,
+    );
+
+    if (!cardExist) {
+      interviewList.push(cardInfo);
+    }
+
+    rejectList = rejectList.filter((item) => item.heading != cardInfo.heading);
+
+    if (currentStatus == "reject-filter-btn") {
+      renderRejected();
+    }
+    countCards();
+  } else if (e.target.classList.contains("rejected-btn")) {
+    const parenNode = e.target.parentNode.parentNode;
+
+    const heading = parenNode.querySelector(".heading").innerText;
+    const title = parenNode.querySelector(".title").innerText;
+    const time = parenNode.querySelector(".time").innerText;
+    const status = parenNode.querySelector(".status").innerText;
+    const des = parenNode.querySelector(".des").innerText;
+
+    parenNode.querySelector(".status").innerText = "Rejected";
+
+    const cardInfo = {
+      heading,
+      title,
+      time,
+      status: "Rejected",
+      des,
+    }
+
+    const cardExist = rejectList.find(
+      (item) => item.heading == cardInfo.heading,
+    );
+
+    if (!cardExist) {
+      rejectList.push(cardInfo);
+    }
+
+    interviewList = interviewList.filter(
+      (item) => item.heading != cardInfo.heading,
+    );
+
+    if (currentStatus == "interview-filter-btn") {
+      renderInterview();
+    }
+    countCards();
+  }
+});
+
