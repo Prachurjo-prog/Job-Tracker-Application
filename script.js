@@ -40,7 +40,18 @@ function toggleStyle(id) {
   selected.classList.remove("bg-white", "text-black");
   selected.classList.add("bg-sky-600", "text-white");
 
-  
+  if (id == "interview-filter-btn") {
+    allCards.classList.add("hidden");
+    filterSection.classList.remove("hidden");
+    renderInterview();
+  } else if (id == "all-filter-btn") {
+    allCards.classList.remove("hidden");
+    filterSection.classList.add("hidden");
+  } else if (id == "reject-filter-btn") {
+    allCards.classList.add("hidden");
+    filterSection.classList.remove("hidden");
+    renderRejected();
+  }
 }
 
 mainSection.addEventListener("click", function (e) {
@@ -114,3 +125,34 @@ mainSection.addEventListener("click", function (e) {
   }
 });
 
+function renderInterview() {
+  filterSection.innerHTML = "";
+  for (let interview of interviewList) {
+    console.log(interview);
+    let div = document.createElement("div");
+    div.className = "bg-white shadow-sm rounded-lg p-5 mb-5";
+    div.innerHTML = `
+                 <div>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-medium heading">${interview.heading}</h3>
+                        <span class="bg-slate-50 p-2 shadow-sm rounded-full hover:cursor-pointer"><i
+                                class="fa-regular fa-trash-can"></i></span>
+                    </div>
+                    <p class="mb-2 title">${interview.title}</p>
+                    <p class="time">${interview.time}</p>
+                    <span id="indecator" class="bg-[#EEF4FF] p-1 font-medium rounded-sm mt-2 status">${interview.status}</span>
+                    <p class="des">Build cross-platform mobile applications using React Native. Work on products used by millions of
+                        users worldwide.</p>
+                    <div class="mt-3">
+                        <button id="interview-btn"
+                            class=" text-green-500 font-medium border rounded-sm hover:cursor-pointer px-3">interview</button>
+                        <button id="rejected-btn"
+                            class="text-red-500 font-medium border rounded-sm hover:cursor-pointer px-3">Rejected</button>
+
+                    </div>
+                 </div>
+                 
+            `;
+    filterSection.appendChild(div);
+  }
+}
